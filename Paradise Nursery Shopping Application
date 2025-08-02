@@ -1,0 +1,29 @@
+import React, { useState } from 'react';
+import ProductList from './ProductList';
+import Cart from './Cart';
+
+const App = () => {
+  const [cart, setCart] = useState([]);
+
+  const handleAddToCart = (product) => {
+    setCart([...cart, product]);
+  };
+
+  const handleRemoveFromCart = (index) => {
+    const updatedCart = [...cart];
+    updatedCart.splice(index, 1);
+    setCart(updatedCart);
+  };
+
+  return (
+    <div className="p-4">
+      <h1 className="text-3xl font-bold text-green-700 mb-4">🌿 Paradise Nursery</h1>
+      <div className="flex flex-wrap gap-8">
+        <ProductList onAddToCart={handleAddToCart} />
+        <Cart cart={cart} onRemove={handleRemoveFromCart} />
+      </div>
+    </div>
+  );
+};
+
+export default App;
